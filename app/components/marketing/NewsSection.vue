@@ -50,44 +50,44 @@ const content = {
     heading: 'From the team',
     allNews: 'All news →',
     latest: {
-      slug: 'apertus-1-5-what-it-means-for-helvetra',
-      title: "Helvetra moves to Apertus 1.5: what changes, and what we're watching",
+      slug: 'five-new-languages',
+      title: "Helvetra now speaks Albanian, Portuguese, Spanish, Croatian and Serbian",
       summary:
-        'The Swiss model behind Helvetra just had a major update, and Infomaniak now serves it. What improves for your translations, what we leave switched off, and an honest first look at Swiss German.',
-      date: '2026-08-04',
+        "Five new languages, picked by looking at which languages people in Switzerland actually live in. How we chose them, and why more are on the way.",
+      date: '2026-11-30',
     },
   },
   de: {
     heading: 'Aus dem Team',
     allNews: 'Alle News →',
     latest: {
-      slug: 'apertus-1-5-what-it-means-for-helvetra',
-      title: 'Helvetra wechselt zu Apertus 1.5: was sich ändert und worauf wir achten',
+      slug: 'five-new-languages',
+      title: "Helvetra spricht jetzt Albanisch, Portugiesisch, Spanisch, Kroatisch und Serbisch",
       summary:
-        'Das Schweizer Modell hinter Helvetra hat ein grosses Update erhalten, und Infomaniak stellt es jetzt bereit. Was sich für Ihre Übersetzungen verbessert, was wir ausgeschaltet lassen, und ein ehrlicher erster Blick auf Schweizerdeutsch.',
-      date: '2026-08-04',
+        "Fünf neue Sprachen, ausgewählt danach, in welchen Sprachen die Menschen in der Schweiz tatsächlich leben. Wie wir sie ausgewählt haben, und warum weitere folgen.",
+      date: '2026-11-30',
     },
   },
   fr: {
     heading: "De l'équipe",
     allNews: "Toutes les actualités →",
     latest: {
-      slug: 'apertus-1-5-what-it-means-for-helvetra',
-      title: 'Helvetra passe à Apertus 1.5 : ce qui change, et ce que nous surveillons',
+      slug: 'five-new-languages',
+      title: "Helvetra parle désormais albanais, portugais, espagnol, croate et serbe",
       summary:
-        "Le modèle suisse derrière Helvetra vient de recevoir une mise à jour majeure, et Infomaniak le propose désormais. Ce qui s'améliore pour vos traductions, ce que nous laissons désactivé, et un premier aperçu honnête du suisse allemand.",
-      date: '2026-08-04',
+        "Cinq nouvelles langues, choisies en regardant dans quelles langues vivent réellement les personnes en Suisse. Comment nous les avons choisies, et pourquoi d'autres arrivent.",
+      date: '2026-11-30',
     },
   },
   it: {
     heading: 'Dal team',
     allNews: 'Tutte le notizie →',
     latest: {
-      slug: 'apertus-1-5-what-it-means-for-helvetra',
-      title: 'Helvetra passa ad Apertus 1.5: cosa cambia e cosa stiamo osservando',
+      slug: 'five-new-languages',
+      title: "Helvetra ora parla albanese, portoghese, spagnolo, croato e serbo",
       summary:
-        "Il modello svizzero dietro Helvetra ha appena ricevuto un aggiornamento importante, e Infomaniak ora lo offre. Cosa migliora per le tue traduzioni, cosa lasciamo disattivato, e uno sguardo onesto al tedesco svizzero.",
-      date: '2026-08-04',
+        "Cinque nuove lingue, scelte guardando in quali lingue vivono davvero le persone in Svizzera. Come le abbiamo scelte, e perché ne arriveranno altre.",
+      date: '2026-11-30',
     },
   },
 } as const
