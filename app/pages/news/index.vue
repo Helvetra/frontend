@@ -71,6 +71,13 @@ const content = {
       "Notes from Swiss AI events, Apertus releases, and what's shaping the model behind every Helvetra translation.",
     items: [
       {
+        slug: 'five-new-languages',
+        title: "Helvetra now speaks Albanian, Portuguese, Spanish, Croatian and Serbian",
+        summary:
+          "Five new languages, with formal or informal address, picked from FSO data on the main languages spoken in Switzerland. How we chose them, and why more are on the way.",
+        date: '2026-11-30',
+      },
+      {
         slug: 'apertus-1-5-what-it-means-for-helvetra',
         title: "Helvetra moves to Apertus 1.5: what changes, and what we're watching",
         summary:
@@ -105,6 +112,13 @@ const content = {
     subtitle:
       'Notizen von Schweizer KI-Anlässen, Apertus-Releases und allem, was das Modell hinter jeder Helvetra-Übersetzung prägt.',
     items: [
+      {
+        slug: 'five-new-languages',
+        title: "Helvetra spricht jetzt Albanisch, Portugiesisch, Spanisch, Kroatisch und Serbisch",
+        summary:
+          "Fünf neue Sprachen, mit förmlicher oder informeller Anrede, ausgewählt nach BFS-Daten zu den Hauptsprachen in der Schweiz. Wie wir sie ausgewählt haben, und warum weitere folgen.",
+        date: '2026-11-30',
+      },
       {
         slug: 'apertus-1-5-what-it-means-for-helvetra',
         title: 'Helvetra wechselt zu Apertus 1.5: was sich ändert und worauf wir achten',
@@ -141,6 +155,13 @@ const content = {
       "Notes d'événements suisses d'IA, des sorties d'Apertus, et de tout ce qui façonne le modèle derrière chaque traduction Helvetra.",
     items: [
       {
+        slug: 'five-new-languages',
+        title: "Helvetra parle désormais albanais, portugais, espagnol, croate et serbe",
+        summary:
+          "Cinq nouvelles langues, avec vouvoiement ou tutoiement, choisies d'après les données de l'OFS sur les langues principales en Suisse. Comment nous les avons choisies, et pourquoi d'autres arrivent.",
+        date: '2026-11-30',
+      },
+      {
         slug: 'apertus-1-5-what-it-means-for-helvetra',
         title: 'Helvetra passe à Apertus 1.5 : ce qui change, et ce que nous surveillons',
         summary:
@@ -175,6 +196,13 @@ const content = {
     subtitle:
       'Note da eventi svizzeri di IA, release di Apertus e tutto ciò che modella il modello dietro ogni traduzione di Helvetra.',
     items: [
+      {
+        slug: 'five-new-languages',
+        title: "Helvetra ora parla albanese, portoghese, spagnolo, croato e serbo",
+        summary:
+          "Cinque nuove lingue, con forma di cortesia o informale, scelte in base ai dati dell'UST sulle lingue principali in Svizzera. Come le abbiamo scelte, e perché ne arriveranno altre.",
+        date: '2026-11-30',
+      },
       {
         slug: 'apertus-1-5-what-it-means-for-helvetra',
         title: 'Helvetra passa ad Apertus 1.5: cosa cambia e cosa stiamo osservando',
