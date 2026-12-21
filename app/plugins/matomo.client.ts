@@ -1,10 +1,11 @@
 /**
  * Matomo analytics integration.
  *
- * Cookieless, first-party, IP-anonymised. The script is fetched from
- * our self-hosted Matomo instance at analyze.helvetra.ch (configured via
- * runtimeConfig). disableCookies must be pushed BEFORE the first
- * trackPageView so the initial visit is also cookieless.
+ * Cookieless, first-party, IP-anonymised. The script is fetched from the
+ * tracker base URL in runtimeConfig, which points at paths on this domain
+ * that nginx forwards to the analytics instance. disableCookies must be
+ * pushed BEFORE the first trackPageView so the initial visit is also
+ * cookieless. URLs are sent without secret-carrying query parameters.
  *
  * Client-only (the .client.ts suffix prevents SSR execution): we never
  * want the tracker script in the prerendered HTML, only injected after
@@ -39,6 +40,7 @@ export default defineNuxtPlugin((nuxtApp) => {
   // Honour Do-Not-Track / Global Privacy Control if the browser signals it.
   paq.push(['setDoNotTrack', true])
   // Initial page view (subsequent ones go through the router hook below).
+  paq.push(['setCustomUrl', analyticsUrl(window.location.href, window.location.origin)])
   paq.push(['trackPageView'])
 
   // Async-inject the tracker script. Position before any existing
@@ -53,7 +55,7 @@ export default defineNuxtPlugin((nuxtApp) => {
   // so without this we'd only see the initial visit per browser tab.
   const router = useRouter()
   router.afterEach((to) => {
-    paq.push(['setCustomUrl', window.location.origin + to.fullPath])
+    paq.push(['setCustomUrl', analyticsUrl(to.fullPath, window.location.origin)])
     paq.push(['setDocumentTitle', document.title])
     paq.push(['trackPageView'])
   })

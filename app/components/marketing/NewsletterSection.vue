@@ -56,15 +56,13 @@
 </template>
 
 <script setup lang="ts">
-// Load Altcha script for spam protection
-useHead({
-  script: [
-    {
-      src: 'https://eu.altcha.org/js/latest/altcha.min.js',
-      type: 'module',
-      defer: true,
-    },
-  ],
+// The spam-protection widget is bundled with the site at a pinned version
+// instead of loaded from a third-party CDN: a script from elsewhere would run
+// with full access to this page, translator and session included, and the
+// visit would reach a server outside Switzerland (helvetra/frontend#129).
+// Imported in the browser only; it registers the <altcha-widget> element.
+onMounted(() => {
+  import('altcha')
 })
 
 function handleSubmit() {

@@ -5,10 +5,12 @@
  */
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
-  devtools: { enabled: true },
+  // Off: the DevTools server runs commands on this machine and has had
+  // critical advisories (helvetra/frontend#133).
+  devtools: { enabled: false },
 
   // Tell Vue that <altcha-widget> (Infomaniak's spam-protection web
-  // component, loaded via the script tag in MarketingNewsletterSection)
+  // component, imported in MarketingNewsletterSection)
   // is a real custom element. Without this, Vue tries to resolve it as
   // a Vue component, the SSR pass strips the unknown tag, and the
   // client expects it to exist on hydration. See the warning chain in
@@ -129,9 +131,6 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico?v=2' },
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=2' },
         { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
-        // DNS prefetch and preconnect for API
-        { rel: 'dns-prefetch', href: 'https://api.helvetra.ch' },
-        { rel: 'preconnect', href: 'https://api.helvetra.ch', crossorigin: '' },
       ],
     },
   },
