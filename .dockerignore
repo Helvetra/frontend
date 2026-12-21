@@ -1,0 +1,14 @@
+# Keep secrets, local tooling and build leftovers out of the image build
+# context. The build stage copies the whole context, so anything listed here
+# can neither leak into the image nor be served from the public folder.
+.git
+.github
+.gitlab
+.env
+.env.*
+node_modules
+.nuxt
+.output
+.DS_Store
+**/.DS_Store
+coverage
