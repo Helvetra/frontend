@@ -183,6 +183,17 @@
       <CodeBlock :code="usageExample" language="bash" />
     </section>
 
+    <!-- Glossary (helvetra/backend#173) -->
+    <section class="mb-12">
+      <h2 class="text-xl font-semibold text-neutral-900 mb-3">
+        {{ $t('apiDocs.glossary.title') }}
+      </h2>
+      <p class="text-neutral-700 mb-4 leading-relaxed">
+        {{ $t('apiDocs.glossary.body') }}
+      </p>
+      <CodeBlock :code="glossaryExample" language="bash" />
+    </section>
+
     <!-- Contact -->
     <section class="text-center pt-6 border-t border-neutral-200">
       <p class="text-sm text-neutral-500">
@@ -257,6 +268,21 @@ console.log(data.translation);`,
 
 const usageExample = `curl https://helvetra.ch/api/public/v1/usage \\
   -H "X-API-Key: $HELVETRA_API_KEY"`
+
+const glossaryExample = `# Add a term in three languages
+curl -X POST https://helvetra.ch/api/public/v1/glossary \\
+  -H "X-API-Key: $HELVETRA_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{"forms": {"de": "Gemeinderat", "fr": "conseil communal", "it": "consiglio comunale"}}'
+
+# Import a CSV file (first row: language codes, e.g. de,fr,it)
+curl -X POST https://helvetra.ch/api/public/v1/glossary/import \\
+  -H "X-API-Key: $HELVETRA_API_KEY" \\
+  -H "Content-Type: text/csv" \\
+  --data-binary @glossary.csv
+
+# Translations then report the terms they applied:
+# "glossary_terms": [{"source": "conseil communal", "target": "Gemeinderat", "keep": false}]`
 
 const supportedLanguages = [
   { code: 'de', name: 'German' },

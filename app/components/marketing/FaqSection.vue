@@ -62,6 +62,7 @@ const faqItems = [
   { key: 'dialects' },
   { key: 'vsGoogle' },
   { key: 'formality' },
+  { key: 'glossary' },
   { key: 'mobile' },
   { key: 'dataTraining' },
   { key: 'apertus' },

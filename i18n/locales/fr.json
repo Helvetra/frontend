@@ -133,6 +133,10 @@
         "apiCancel": {
           "q": "Comment annuler mon abonnement API ?",
           "a": "Depuis votre <a href=\"/developers/dashboard\" class=\"text-swiss-red hover:underline\">tableau de bord développeur</a>, cliquez sur « Gérer la facturation » pour ouvrir le portail client Stripe, puis annulez. L'accès reste actif jusqu'à la fin de la période en cours."
+        },
+        "glossary": {
+          "q": "Helvetra peut-il utiliser mes propres termes ?",
+          "a": "Oui, avec un glossaire. Saisissez un terme une fois dans les langues dont vous avez besoin, par exemple <strong>conseil communal</strong>, <strong>Gemeinderat</strong> et <strong>consiglio comunale</strong>. Helvetra l'utilise ensuite partout où il apparaît dans votre texte, dans tous les sens entre ces langues. Vous pouvez aussi garder des noms et des marques tels quels. Basic comprend 5 entrées, Helvetra+ et l'API 10'000. Le suisse allemand est pris en charge en version bêta. Votre glossaire est enregistré avec votre compte jusqu'à ce que vous le supprimiez. Vos textes et vos traductions ne sont toujours jamais enregistrés."
         }
       }
     },
@@ -506,7 +510,11 @@
       "body": "Interrogez /usage pour afficher la consommation dans votre propre tableau de bord, envoyer des alertes avant dépassement, ou limiter les charges non essentielles."
     },
     "seoTitle": "Démarrage rapide API — Helvetra pour développeurs",
-    "seoDescription": "Authentifier, traduire, gérer les erreurs. Guide pas à pas avec des exemples en curl, Python et JavaScript pour l'API de traduction Helvetra."
+    "seoDescription": "Authentifier, traduire, gérer les erreurs. Guide pas à pas avec des exemples en curl, Python et JavaScript pour l'API de traduction Helvetra.",
+    "glossary": {
+      "title": "Glossaire",
+      "body": "Chaque compte dispose d'un glossaire de 10'000 entrées au maximum, partagé par le site et l'API. Les traductions l'utilisent par défaut : seules les entrées dont les termes figurent dans le texte sont appliquées, et la réponse les liste dans glossary_terms. Envoyez \"glossary\": false pour traduire sans glossaire. Gérez les entrées avec les endpoints /glossary, ou importez un fichier CSV avec une colonne par code de langue."
+    }
   },
   "apiDashboard": {
     "title": "Tableau de bord développeur",

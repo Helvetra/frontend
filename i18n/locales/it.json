@@ -133,6 +133,10 @@
         "apiCancel": {
           "q": "Come cancello il mio abbonamento API?",
           "a": "Dalla vostra <a href=\"/developers/dashboard\" class=\"text-swiss-red hover:underline\">dashboard sviluppatori</a>, cliccate \"Gestisci fatturazione\" per aprire il portale clienti Stripe e annullare. L'accesso resta attivo fino alla fine del periodo corrente."
+        },
+        "glossary": {
+          "q": "Helvetra può usare i miei termini?",
+          "a": "Sì, con un glossario. Inserisci un termine una volta nelle lingue che ti servono, per esempio <strong>consiglio comunale</strong>, <strong>Gemeinderat</strong> e <strong>conseil communal</strong>. Helvetra lo usa poi ovunque compaia nel tuo testo, in tutte le direzioni tra queste lingue. Puoi anche lasciare invariati nomi e marchi. Basic comprende 5 voci, Helvetra+ e l'API 10'000. Lo svizzero tedesco è supportato in versione beta. Il glossario viene salvato con il tuo account finché non lo elimini. I tuoi testi e le tue traduzioni non vengono comunque mai salvati."
         }
       }
     },
@@ -506,7 +510,11 @@
       "body": "Interrogate /usage per mostrare il consumo nella vostra dashboard, inviare avvisi prima dell'eccedenza o regolare i carichi non essenziali."
     },
     "seoTitle": "Avvio rapido API — Helvetra per sviluppatori",
-    "seoDescription": "Autenticarsi, tradurre, gestire gli errori. Guida passo passo con esempi in curl, Python e JavaScript per l'API di traduzione Helvetra."
+    "seoDescription": "Autenticarsi, tradurre, gestire gli errori. Guida passo passo con esempi in curl, Python e JavaScript per l'API di traduzione Helvetra.",
+    "glossary": {
+      "title": "Glossario",
+      "body": "Ogni account ha un glossario con al massimo 10'000 voci, condiviso da sito e API. Le traduzioni lo usano di default: vengono applicate solo le voci i cui termini compaiono nel testo, e la risposta le elenca in glossary_terms. Invia \"glossary\": false per tradurre senza glossario. Gestisci le voci con gli endpoint /glossary, oppure importa un file CSV con una colonna per codice di lingua."
+    }
   },
   "apiDashboard": {
     "title": "Dashboard sviluppatori",

@@ -133,6 +133,10 @@
         "apiCancel": {
           "q": "How do I cancel my API subscription?",
           "a": "From your <a href=\"/developers/dashboard\" class=\"text-swiss-red hover:underline\">developer dashboard</a>, click \"Manage billing\" to open the Stripe customer portal, then cancel. Access continues until the end of the current period."
+        },
+        "glossary": {
+          "q": "Can Helvetra use my own terms?",
+          "a": "Yes, with a glossary. Add a term once in the languages you need, for example <strong>Gemeinderat</strong>, <strong>conseil communal</strong> and <strong>consiglio comunale</strong>, and Helvetra uses it wherever it appears in your text, in every direction between those languages. You can also keep names and brands exactly as written. Basic includes 5 entries, Helvetra+ and the API 10,000. Swiss German is supported as a beta. Your glossary is stored with your account until you delete it. Your texts and translations are still never stored."
         }
       }
     },
@@ -506,7 +510,11 @@
       "body": "Poll /usage to surface consumption in your own dashboard, send proactive alerts before overage, or throttle non-essential workloads."
     },
     "seoTitle": "API Quickstart — Helvetra Developers",
-    "seoDescription": "Authenticate, translate, handle errors. Step-by-step guide with curl, Python and JavaScript examples for the Helvetra translation API."
+    "seoDescription": "Authenticate, translate, handle errors. Step-by-step guide with curl, Python and JavaScript examples for the Helvetra translation API.",
+    "glossary": {
+      "title": "Glossary",
+      "body": "Each account has one glossary, shared by the website and the API, with up to 10,000 entries. Translations use it by default: only entries whose terms occur in the text are applied, and the response lists them in glossary_terms. Send \"glossary\": false to translate without it. Manage entries with the /glossary endpoints, or import a CSV file with one column per language code."
+    }
   },
   "apiDashboard": {
     "title": "Developer dashboard",

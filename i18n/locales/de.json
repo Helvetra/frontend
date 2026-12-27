@@ -133,6 +133,10 @@
         "apiCancel": {
           "q": "Wie kündige ich mein API-Abonnement?",
           "a": "Klicken Sie im <a href=\"/developers/dashboard\" class=\"text-swiss-red hover:underline\">Entwickler-Dashboard</a> auf \"Abrechnung verwalten\", um das Stripe-Kundenportal zu öffnen, und kündigen Sie dort. Der Zugriff bleibt bis zum Ende der laufenden Periode bestehen."
+        },
+        "glossary": {
+          "q": "Kann Helvetra meine eigenen Begriffe verwenden?",
+          "a": "Ja, mit einem Glossar. Erfassen Sie einen Begriff einmal in den Sprachen, die Sie brauchen, zum Beispiel <strong>Gemeinderat</strong>, <strong>conseil communal</strong> und <strong>consiglio comunale</strong>. Helvetra verwendet ihn dann überall, wo er in Ihrem Text vorkommt, in alle Richtungen zwischen diesen Sprachen. Namen und Marken können Sie auch unverändert lassen. Basic umfasst 5 Einträge, Helvetra+ und die API 10'000. Schweizerdeutsch wird als Beta unterstützt. Ihr Glossar wird mit Ihrem Konto gespeichert, bis Sie es löschen. Ihre Texte und Übersetzungen werden weiterhin nie gespeichert."
         }
       }
     },
@@ -506,7 +510,11 @@
       "body": "Rufen Sie /usage ab, um den Verbrauch im eigenen Dashboard anzuzeigen, eigene Alarme vor Overage zu senden oder Hintergrund-Workloads zu drosseln."
     },
     "seoTitle": "API-Schnellstart — Helvetra für Entwickler",
-    "seoDescription": "Authentifizieren, übersetzen, Fehler behandeln. Schritt-für-Schritt-Anleitung mit Beispielen in curl, Python und JavaScript für die Helvetra-Übersetzungs-API."
+    "seoDescription": "Authentifizieren, übersetzen, Fehler behandeln. Schritt-für-Schritt-Anleitung mit Beispielen in curl, Python und JavaScript für die Helvetra-Übersetzungs-API.",
+    "glossary": {
+      "title": "Glossar",
+      "body": "Jedes Konto hat ein Glossar mit bis zu 10'000 Einträgen, das Website und API gemeinsam nutzen. Übersetzungen verwenden es standardmässig: Angewendet werden nur Einträge, deren Begriffe im Text vorkommen, und die Antwort listet sie in glossary_terms auf. Mit \"glossary\": false übersetzen Sie ohne Glossar. Einträge verwalten Sie über die /glossary-Endpunkte oder importieren eine CSV-Datei mit einer Spalte pro Sprachcode."
+    }
   },
   "apiDashboard": {
     "title": "Entwickler-Dashboard",

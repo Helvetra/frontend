@@ -108,6 +108,7 @@ const allFaqs = [
   { key: 'dialects', category: 'languages' },
   { key: 'vsGoogle', category: 'languages' },
   { key: 'formality', category: 'languages' },
+  { key: 'glossary', category: 'languages' },
   // Pricing
   // (free is already in general)
   // Technical
