@@ -460,7 +460,7 @@ const props = withDefaults(defineProps<{
   initialFormality: undefined,
 })
 
-const { translate, translateIncremental, backoffRemainingMs, isLoading, error, glossaryEnabled, appliedTerms } = useTranslation()
+const { translate, translateIncremental, backoffRemainingMs, isLoading, error, glossaryEnabled, glossaryVersion, appliedTerms } = useTranslation()
 
 // Terms from earlier requests stay in the list; show only those that still
 // occur in the text.
@@ -480,8 +480,17 @@ onMounted(() => {
   if (saved !== null) glossaryEnabled.value = saved === 'true'
   if (route.query.glossary === '1') glossaryOpen.value = true
 })
+// Switching the glossary on or off translates the current text again.
 watch(glossaryEnabled, (value) => {
   localStorage.setItem('helvetra_glossary_enabled', String(value))
+  debouncedTranslate()
+})
+// Terms changed in the panel apply once it closes, so editing several terms
+// costs one new translation, not one per change.
+let versionAtOpen = glossaryVersion.value
+watch(glossaryOpen, (isOpen) => {
+  if (isOpen) versionAtOpen = glossaryVersion.value
+  else if (glossaryVersion.value !== versionAtOpen && glossaryEnabled.value) debouncedTranslate()
 })
 const { submitFeedback, hasStoredConsent } = useFeedback()
 const { isAuthenticated, user } = useAuth()

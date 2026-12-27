@@ -259,6 +259,7 @@ const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const config = useRuntimeConfig()
 const { authedFetch } = useAuth()
+const glossaryVersion = useState('glossary-version', () => 0)
 
 const list = ref<GlossaryList | null>(null)
 const search = ref('')
@@ -367,6 +368,7 @@ async function save() {
   try {
     const url = `${config.public.apiBase}/v1/glossary${editingId.value ? `/${editingId.value}` : ''}`
     await authedFetch(url, { method: editingId.value ? 'PUT' : 'POST', body: { forms, keep_untranslated: form.keep } })
+    glossaryVersion.value++
     resetForm()
     await load()
   } catch (e) {
@@ -378,6 +380,7 @@ async function save() {
 
 async function remove(entry: Entry) {
   await authedFetch(`${config.public.apiBase}/v1/glossary/${entry.id}`, { method: 'DELETE' })
+  glossaryVersion.value++
   if (editingId.value === entry.id) resetForm()
   await load()
 }
@@ -403,6 +406,7 @@ async function importCsv(event: Event) {
       { method: 'POST', body: await file.text(), headers: { 'Content-Type': 'text/csv' } }
     )
     importMessage.value = t('glossary.imported', { created: result.created, skipped: result.skipped })
+    if (result.created) glossaryVersion.value++
     offset.value = 0
     await load()
   } catch (e) {

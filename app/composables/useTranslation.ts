@@ -69,6 +69,9 @@ export function useTranslation() {
   // Whether the signed-in user's glossary is applied, shared by every
   // translator on the page and remembered in the browser.
   const glossaryEnabled = useState('glossary-enabled', () => true)
+  // Bumped whenever the glossary changes, so remembered sentences that were
+  // translated with the old glossary are not reused.
+  const glossaryVersion = useState('glossary-version', () => 0)
   // Glossary terms applied to the current text, by source term.
   const appliedTerms = ref(new Map<string, GlossaryTerm>())
 
@@ -101,7 +104,7 @@ export function useTranslation() {
     formality: string,
     dialect: string | null
   ): string {
-    return `${sourceLang}|${targetLang}|${formality}|${dialect ?? ''}|${glossaryEnabled.value}`
+    return `${sourceLang}|${targetLang}|${formality}|${dialect ?? ''}|${glossaryEnabled.value}|${glossaryVersion.value}`
   }
 
   // Open a new operation: bump the sequence, abort any predecessor, reset the
@@ -385,6 +388,7 @@ export function useTranslation() {
     translate,
     translateIncremental,
     glossaryEnabled,
+    glossaryVersion,
     appliedTerms,
     backoffRemainingMs,
     isLoading,
