@@ -12,7 +12,7 @@
         <svg class="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
         </svg>
-        <span class="text-sm">{{ $t('verification.banner') }}</span>
+        <span class="text-sm">{{ bannerText }}</span>
       </div>
       <div class="flex items-center gap-3">
         <button
@@ -34,7 +34,7 @@
 </template>
 
 <script setup lang="ts">
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 const { user, resendVerification } = useAuth()
 
 const resendCooldown = ref(0)
@@ -45,6 +45,22 @@ let cooldownInterval: ReturnType<typeof setInterval> | null = null
 
 const showBanner = computed(() => {
   return user.value && !user.value.emailVerified
+})
+
+// Unverified accounts keep the Basic plan for 48 hours, then get reduced
+// limits until they verify (helvetra/backend#149). The banner says which.
+const now = ref(Date.now())
+const deadline = computed(() => {
+  const value = user.value?.verificationDeadline
+  return value ? new Date(value) : null
+})
+const bannerText = computed(() => {
+  if (!deadline.value) return t('verification.banner')
+  if (deadline.value.getTime() <= now.value) return t('verification.bannerLimited')
+  const formatted = deadline.value.toLocaleString(locale.value, {
+    weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit',
+  })
+  return t('verification.bannerGrace', { deadline: formatted })
 })
 
 async function handleResend() {

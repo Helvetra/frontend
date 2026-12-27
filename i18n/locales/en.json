@@ -211,7 +211,11 @@
     "error": "Verification failed",
     "errorDescription": "This verification link is invalid or has expired. Please request a new verification email.",
     "backToLogin": "Back to login",
-    "banner": "Please verify your email to secure your account."
+    "banner": "Please verify your email to secure your account.",
+    "bannerGrace": "Please verify your email by {deadline} to keep your Basic plan.",
+    "bannerLimited": "Verify your email to get your Basic plan back. Until then: 400 characters per translation, 1,000 per week.",
+    "limitedNotice": "Please verify your email address to keep translating with your Basic plan. Until then you can translate up to 400 characters at a time and 1,000 per week.",
+    "verifyCta": "Verify email"
   },
   "account": {
     "title": "Account",

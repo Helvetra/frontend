@@ -211,7 +211,11 @@
     "error": "Verifica fallita",
     "errorDescription": "Questo link di verifica non è valido o è scaduto. Richiedi una nuova e-mail di verifica.",
     "backToLogin": "Torna al login",
-    "banner": "Verifica la tua e-mail per proteggere il tuo account."
+    "banner": "Verifica la tua e-mail per proteggere il tuo account.",
+    "bannerGrace": "Verifica la tua e-mail entro {deadline} per mantenere il piano Basic.",
+    "bannerLimited": "Verifica la tua e-mail per riavere il piano Basic. Fino ad allora: 400 caratteri per traduzione, 1'000 a settimana.",
+    "limitedNotice": "Verifica il tuo indirizzo e-mail per continuare a tradurre con il piano Basic. Fino ad allora puoi tradurre al massimo 400 caratteri alla volta e 1'000 a settimana.",
+    "verifyCta": "Verifica e-mail"
   },
   "account": {
     "title": "Account",
