@@ -50,44 +50,44 @@ const content = {
     heading: 'From the team',
     allNews: 'All news →',
     latest: {
-      slug: 'five-new-languages',
-      title: "Helvetra now speaks Albanian, Portuguese, Spanish, Croatian and Serbian",
+      slug: 'glossaries',
+      title: 'Glossaries: Helvetra now uses your terms',
       summary:
-        "Five new languages, picked by looking at which languages people in Switzerland actually live in. How we chose them, and why more are on the way.",
-      date: '2026-11-30',
+        'Save your terms once in several languages, and every translation uses them. Made for Swiss terminology, where the same office has a different name in almost every canton.',
+      date: '2026-12-27',
     },
   },
   de: {
     heading: 'Aus dem Team',
     allNews: 'Alle News →',
     latest: {
-      slug: 'five-new-languages',
-      title: "Helvetra spricht jetzt Albanisch, Portugiesisch, Spanisch, Kroatisch und Serbisch",
+      slug: 'glossaries',
+      title: 'Glossare: Helvetra verwendet jetzt Ihre Begriffe',
       summary:
-        "Fünf neue Sprachen, ausgewählt danach, in welchen Sprachen die Menschen in der Schweiz tatsächlich leben. Wie wir sie ausgewählt haben, und warum weitere folgen.",
-      date: '2026-11-30',
+        'Begriffe einmal in mehreren Sprachen erfassen, und jede Übersetzung verwendet sie. Gemacht für Schweizer Begriffe, bei denen dasselbe Amt in fast jedem Kanton anders heisst.',
+      date: '2026-12-27',
     },
   },
   fr: {
     heading: "De l'équipe",
     allNews: "Toutes les actualités →",
     latest: {
-      slug: 'five-new-languages',
-      title: "Helvetra parle désormais albanais, portugais, espagnol, croate et serbe",
+      slug: 'glossaries',
+      title: 'Glossaires : Helvetra utilise désormais vos termes',
       summary:
-        "Cinq nouvelles langues, choisies en regardant dans quelles langues vivent réellement les personnes en Suisse. Comment nous les avons choisies, et pourquoi d'autres arrivent.",
-      date: '2026-11-30',
+        'Saisissez vos termes une fois dans plusieurs langues, et chaque traduction les utilise. Conçu pour la terminologie suisse, où la même fonction porte un nom différent dans presque chaque canton.',
+      date: '2026-12-27',
     },
   },
   it: {
     heading: 'Dal team',
     allNews: 'Tutte le notizie →',
     latest: {
-      slug: 'five-new-languages',
-      title: "Helvetra ora parla albanese, portoghese, spagnolo, croato e serbo",
+      slug: 'glossaries',
+      title: 'Glossari: Helvetra ora usa i tuoi termini',
       summary:
-        "Cinque nuove lingue, scelte guardando in quali lingue vivono davvero le persone in Svizzera. Come le abbiamo scelte, e perché ne arriveranno altre.",
-      date: '2026-11-30',
+        'Inserisci i tuoi termini una volta in più lingue, e ogni traduzione li usa. Pensato per la terminologia svizzera, dove la stessa carica ha un nome diverso in quasi ogni cantone.',
+      date: '2026-12-27',
     },
   },
 } as const

@@ -72,7 +72,9 @@ INNER_H=540       # leaves margin for the red bar and bottom wordmark
 RED='#DA291C'     # Helvetra Swiss red (same as Tailwind swiss.red)
 RED_BAR_H=8
 WORDMARK_COLOR='#737373'   # Tailwind neutral-500
+# ImageMagick may not know fonts by name; use the macOS font file when present.
 WORDMARK_FONT='Helvetica'
+[ -f /System/Library/Fonts/Helvetica.ttc ] && WORDMARK_FONT='/System/Library/Fonts/Helvetica.ttc'
 WORDMARK_SIZE=26
 WORDMARK_PAD='+28+22'      # offset from the southeast corner
 
