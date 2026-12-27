@@ -324,7 +324,8 @@
       "feature2": "Toutes les langues suisses supportées",
       "featureFormality": "Bascule tutoiement/vouvoiement",
       "feature3": "Pas de cookies, confidentialité totale",
-      "cta": "Commencer gratuitement"
+      "cta": "Commencer gratuitement",
+      "featureGlossary": "Glossaire de 5 termes"
     },
     "pro": {
       "name": "Helvetra+",
@@ -335,7 +336,8 @@
       "feature1": "Jusqu'à 5'000 caractères par traduction",
       "feature2": "Traitement prioritaire",
       "feature3": "Soutenez le développement suisse",
-      "cta": "Passer à Helvetra+"
+      "cta": "Passer à Helvetra+",
+      "featureGlossary": "Glossaire de 10'000 termes"
     },
     "success": {
       "title": "Bienvenue sur Helvetra+!",
@@ -717,7 +719,8 @@
       "text": "Nous ne collectons des données que lorsque vous choisissez explicitement de donner votre avis :",
       "item1": "Votre avis (j'aime/je n'aime pas) sur les traductions",
       "item2": "Le texte traduit (uniquement avec votre consentement)",
-      "item3": "Optionnel : région dialectale et commentaires que vous fournissez"
+      "item3": "Optionnel : région dialectale et commentaires que vous fournissez",
+      "itemGlossary": "Votre glossaire, si vous en créez un : il est enregistré avec votre compte jusqu'à ce que vous le supprimiez, ou votre compte. Vos textes et traductions ne sont toujours pas enregistrés."
     },
     "notCollected": {
       "title": "Ce que nous ne collectons PAS",
@@ -1484,5 +1487,51 @@
         "compare": "Comparer Helvetra à DeepL et Google Traduction"
       }
     }
+  },
+  "glossary": {
+    "title": "Glossaire",
+    "navLink": "Glossaire",
+    "accountTitle": "Glossaire",
+    "accountText": "Décidez comment vos termes sont traduits, ou gardez les noms tels quels.",
+    "count": "{used} sur {max} entrées",
+    "intro": "Décidez comment vos termes sont traduits, par exemple Gemeinderat par conseil communal, ou gardez les noms et les produits tels quels. Helvetra applique votre glossaire automatiquement et adapte la grammaire.",
+    "limitReached": "Votre forfait Basic comprend {max} entrées de glossaire. Helvetra+ en comprend 10'000.",
+    "upgrade": "Passer à Helvetra+",
+    "addTitle": "Ajouter un terme",
+    "editTitle": "Modifier le terme",
+    "keepLabel": "Garder tel quel dans toutes les langues (noms, marques, produits)",
+    "language": "Langue",
+    "termPlaceholder": "Terme, p. ex. Gemeinderat",
+    "translationPlaceholder": "Traduction, p. ex. conseil communal",
+    "removeLanguage": "Retirer la langue",
+    "addLanguage": "Ajouter une langue",
+    "add": "Ajouter au glossaire",
+    "saveChanges": "Enregistrer",
+    "cancel": "Annuler",
+    "search": "Rechercher dans le glossaire",
+    "export": "Exporter en CSV",
+    "import": "Importer un CSV",
+    "imported": "{created} entrées ajoutées, {skipped} ignorées.",
+    "empty": "Votre glossaire est vide. Ajoutez votre premier terme ci-dessus.",
+    "noResults": "Aucune entrée ne correspond.",
+    "keptBadge": "Gardé tel quel",
+    "notApplied": "Non appliqué avec votre forfait actuel",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "privacyNote": "Votre glossaire est enregistré avec votre compte jusqu'à ce que vous le supprimiez. Vos textes et traductions ne sont toujours jamais enregistrés.",
+    "beta": "Bêta",
+    "errors": {
+      "GLOSSARY_LIMIT_REACHED": "Le glossaire de votre forfait est plein.",
+      "GLOSSARY_DUPLICATE": "L'un de ces termes figure déjà dans votre glossaire.",
+      "GLOSSARY_INVALID_ENTRY": "Saisissez le terme dans au moins deux langues, ou un terme à garder tel quel.",
+      "GLOSSARY_TERM_TOO_LONG": "Les termes peuvent compter au maximum 200 caractères.",
+      "GLOSSARY_IMPORT_INVALID": "La première ligne du fichier doit indiquer les langues, par exemple : de,fr,it",
+      "GLOSSARY_IMPORT_TOO_LARGE": "Le fichier dépasse 2 Mo.",
+      "generic": "Une erreur s'est produite. Veuillez réessayer."
+    },
+    "useInTranslator": "Utiliser mon glossaire",
+    "manage": "Modifier le glossaire"
   }
 }

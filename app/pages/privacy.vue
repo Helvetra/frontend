@@ -36,6 +36,7 @@
           <li>{{ $t('privacy.collection.item1') }}</li>
           <li>{{ $t('privacy.collection.item2') }}</li>
           <li>{{ $t('privacy.collection.item3') }}</li>
+          <li>{{ $t('privacy.collection.itemGlossary') }}</li>
         </ul>
       </section>
 

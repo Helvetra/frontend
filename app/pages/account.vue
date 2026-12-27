@@ -57,6 +57,17 @@
         </div>
       </section>
 
+      <!-- Glossary -->
+      <section class="bg-white border border-neutral-200 rounded-lg p-6 mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-semibold text-neutral-900">{{ $t('glossary.accountTitle') }}</h2>
+          <p class="text-sm text-neutral-600 mt-1">{{ $t('glossary.accountText') }}</p>
+        </div>
+        <NuxtLink :to="localePath('/glossary')" class="text-sm font-medium text-swiss-red hover:underline">
+          {{ $t('glossary.navLink') }} &rarr;
+        </NuxtLink>
+      </section>
+
       <!-- Subscription section -->
       <section class="bg-white border border-neutral-200 rounded-lg p-6 mb-6">
         <h2 class="text-lg font-semibold text-neutral-900 mb-4">

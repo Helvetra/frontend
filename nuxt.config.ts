@@ -42,6 +42,7 @@ export default defineNuxtConfig({
       '/confirm', '/*/confirm',
       '/verify-email', '/*/verify-email',
       '/account', '/*/account',
+      '/glossary', '/*/glossary',
       '/developers/dashboard', '/*/developers/dashboard',
       '/developers/success', '/*/developers/success',
       '/developers/cancel', '/*/developers/cancel',

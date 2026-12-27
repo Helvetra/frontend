@@ -324,7 +324,8 @@
       "feature2": "Tutte le lingue svizzere supportate",
       "featureFormality": "Interruttore tu/Lei",
       "feature3": "Nessun cookie, privacy totale",
-      "cta": "Inizia gratis"
+      "cta": "Inizia gratis",
+      "featureGlossary": "Glossario con 5 termini"
     },
     "pro": {
       "name": "Helvetra+",
@@ -335,7 +336,8 @@
       "feature1": "Fino a 5'000 caratteri per traduzione",
       "feature2": "Elaborazione prioritaria",
       "feature3": "Sostieni lo sviluppo svizzero",
-      "cta": "Passa a Helvetra+"
+      "cta": "Passa a Helvetra+",
+      "featureGlossary": "Glossario con 10'000 termini"
     },
     "success": {
       "title": "Benvenuto in Helvetra+!",
@@ -717,7 +719,8 @@
       "text": "Raccogliamo dati solo quando scegli esplicitamente di dare un feedback:",
       "item1": "Il tuo feedback (mi piace/non mi piace) sulle traduzioni",
       "item2": "Il testo tradotto (solo con il tuo consenso)",
-      "item3": "Opzionale: regione dialettale e commenti che fornisci"
+      "item3": "Opzionale: regione dialettale e commenti che fornisci",
+      "itemGlossary": "Il tuo glossario, se ne crei uno: viene salvato con il tuo account finché non elimini il glossario o l'account. I tuoi testi e le traduzioni continuano a non essere salvati."
     },
     "notCollected": {
       "title": "Cosa NON raccogliamo",
@@ -1484,5 +1487,51 @@
         "compare": "Confronta Helvetra con DeepL e Google Traduttore"
       }
     }
+  },
+  "glossary": {
+    "title": "Glossario",
+    "navLink": "Glossario",
+    "accountTitle": "Glossario",
+    "accountText": "Decidi come vengono tradotti i tuoi termini, o lascia i nomi invariati.",
+    "count": "{used} di {max} voci",
+    "intro": "Decidi come vengono tradotti i tuoi termini, per esempio Krankenkasse come cassa malati, o lascia invariati nomi e prodotti. Helvetra applica il glossario automaticamente e adatta la grammatica.",
+    "limitReached": "Il piano Basic comprende {max} voci di glossario. Helvetra+ ne comprende 10'000.",
+    "upgrade": "Passa a Helvetra+",
+    "addTitle": "Aggiungi un termine",
+    "editTitle": "Modifica il termine",
+    "keepLabel": "Lascia invariato in tutte le lingue (nomi, marchi, prodotti)",
+    "language": "Lingua",
+    "termPlaceholder": "Termine, p. es. Krankenkasse",
+    "translationPlaceholder": "Traduzione, p. es. cassa malati",
+    "removeLanguage": "Rimuovi la lingua",
+    "addLanguage": "Aggiungi una lingua",
+    "add": "Aggiungi al glossario",
+    "saveChanges": "Salva le modifiche",
+    "cancel": "Annulla",
+    "search": "Cerca nel glossario",
+    "export": "Esporta CSV",
+    "import": "Importa CSV",
+    "imported": "{created} voci aggiunte, {skipped} saltate.",
+    "empty": "Il glossario è vuoto. Aggiungi il primo termine qui sopra.",
+    "noResults": "Nessuna voce trovata.",
+    "keptBadge": "Lasciato invariato",
+    "notApplied": "Non applicato con il piano attuale",
+    "edit": "Modifica",
+    "delete": "Elimina",
+    "previous": "Indietro",
+    "next": "Avanti",
+    "privacyNote": "Il glossario viene salvato con il tuo account finché non lo elimini. I tuoi testi e le traduzioni continuano a non essere mai salvati.",
+    "beta": "Beta",
+    "errors": {
+      "GLOSSARY_LIMIT_REACHED": "Il glossario del tuo piano è pieno.",
+      "GLOSSARY_DUPLICATE": "Uno di questi termini è già nel glossario.",
+      "GLOSSARY_INVALID_ENTRY": "Inserisci il termine in almeno due lingue, o un termine da lasciare invariato.",
+      "GLOSSARY_TERM_TOO_LONG": "I termini possono avere al massimo 200 caratteri.",
+      "GLOSSARY_IMPORT_INVALID": "La prima riga del file deve indicare le lingue, per esempio: de,fr,it",
+      "GLOSSARY_IMPORT_TOO_LARGE": "Il file supera 2 MB.",
+      "generic": "Qualcosa è andato storto. Riprova."
+    },
+    "useInTranslator": "Usa il mio glossario",
+    "manage": "Modifica il glossario"
   }
 }

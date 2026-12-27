@@ -382,6 +382,31 @@
       </div>
     </div>
 
+    <!-- Glossary: switch and the terms applied to this text (helvetra/frontend#139) -->
+    <div
+      v-if="isAuthenticated"
+      class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 px-4 pb-1 text-sm text-neutral-600"
+    >
+      <label class="flex items-center gap-2 cursor-pointer">
+        <input v-model="glossaryEnabled" type="checkbox" class="rounded border-neutral-300">
+        {{ $t('glossary.useInTranslator') }}
+        <span
+          v-if="glossaryEnabled && targetLanguage === 'gsw'"
+          class="px-1.5 py-0.5 text-[10px] font-semibold uppercase rounded bg-neutral-200 text-neutral-700"
+        >{{ $t('glossary.beta') }}</span>
+      </label>
+      <span v-if="glossaryEnabled && visibleTerms.length" class="flex flex-wrap gap-2">
+        <span
+          v-for="term in visibleTerms"
+          :key="term.source"
+          class="px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-700 text-xs"
+        >{{ term.keep ? term.source : `${term.source} → ${term.target}` }}</span>
+      </span>
+      <NuxtLink :to="localePath('/glossary')" class="text-swiss-red hover:underline">
+        {{ $t('glossary.manage') }}
+      </NuxtLink>
+    </div>
+
     <!-- Feedback modal -->
     <FeedbackModal
       :is-open="showFeedbackModal"
@@ -415,7 +440,22 @@ const props = withDefaults(defineProps<{
   initialFormality: undefined,
 })
 
-const { translate, translateIncremental, backoffRemainingMs, isLoading, error } = useTranslation()
+const { translate, translateIncremental, backoffRemainingMs, isLoading, error, glossaryEnabled, appliedTerms } = useTranslation()
+
+// Terms from earlier requests stay in the list; show only those that still
+// occur in the text.
+const visibleTerms = computed(() => {
+  const text = sourceText.value.toLowerCase()
+  return [...appliedTerms.value.values()].filter(t => text.includes(t.source.toLowerCase().slice(0, 4)))
+})
+
+onMounted(() => {
+  const saved = localStorage.getItem('helvetra_glossary_enabled')
+  if (saved !== null) glossaryEnabled.value = saved === 'true'
+})
+watch(glossaryEnabled, (value) => {
+  localStorage.setItem('helvetra_glossary_enabled', String(value))
+})
 const { submitFeedback, hasStoredConsent } = useFeedback()
 const { isAuthenticated, user } = useAuth()
 
