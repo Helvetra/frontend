@@ -151,9 +151,27 @@
       <div class="relative bg-neutral-50 h-56 md:h-96">
         <!-- Scrollable content area -->
         <div ref="outputContainer" class="h-full overflow-y-auto p-4 pb-12">
+          <!-- Verification overdue: the Basic plan resumes once the email
+               address is verified (helvetra/backend#149) -->
+          <div
+            v-if="error === 'EMAIL_VERIFICATION_REQUIRED' && !isLoading"
+            class="h-full flex items-center justify-center"
+          >
+            <div class="text-center px-4 max-w-sm">
+              <p class="text-sm text-neutral-700 mb-3">{{ $t('verification.limitedNotice') }}</p>
+              <NuxtLink
+                :to="localePath('/account')"
+                class="inline-flex items-center gap-2 px-4 py-2 bg-swiss-red text-white text-sm font-medium rounded-lg hover:bg-red-700 transition-colors"
+              >
+                {{ $t('verification.verifyCta') }}
+                <span aria-hidden="true">&rarr;</span>
+              </NuxtLink>
+            </div>
+          </div>
+
           <!-- Registration invite for character limit (anonymous users) -->
           <div
-            v-if="error === 'TEXT_TOO_LONG' && !isAuthenticated && !isLoading"
+            v-else-if="error === 'TEXT_TOO_LONG' && !isAuthenticated && !isLoading"
             class="h-full flex items-center justify-center"
           >
             <div class="text-center px-4">
@@ -422,7 +440,7 @@ const localePath = useLocalePath()
 
 // Errors that take over the output panel with a friendly card. Other errors
 // keep the previous translation visible and only show a subtle indicator.
-const ERRORS_REPLACING_OUTPUT = ['TEXT_TOO_LONG', 'WEEKLY_LIMIT_EXCEEDED', 'SIGNUP_REQUIRED', 'USAGE_LIMIT_EXCEEDED', 'RATE_LIMITED'] as const
+const ERRORS_REPLACING_OUTPUT = ['TEXT_TOO_LONG', 'WEEKLY_LIMIT_EXCEEDED', 'SIGNUP_REQUIRED', 'USAGE_LIMIT_EXCEEDED', 'RATE_LIMITED', 'EMAIL_VERIFICATION_REQUIRED'] as const
 const errorReplacesOutput = computed(
   () => !!error.value && (ERRORS_REPLACING_OUTPUT as readonly string[]).includes(error.value)
 )

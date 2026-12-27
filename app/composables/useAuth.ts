@@ -20,6 +20,9 @@ interface User {
   email: string
   emailVerified: boolean
   tier: string
+  // End of the 48-hour grace period for verifying the address; null once
+  // verified. Past it, the Basic plan's limits drop until verification.
+  verificationDeadline: string | null
 }
 
 interface AuthResponse {
@@ -30,6 +33,7 @@ interface AuthResponse {
       email: string
       email_verified: boolean
       tier: string
+      verification_deadline?: string | null
     }
     tokens: {
       access_token: string
@@ -52,6 +56,7 @@ interface UserResponse {
       email: string
       email_verified: boolean
       tier: string
+      verification_deadline?: string | null
     }
   }
   error?: {
@@ -124,12 +129,14 @@ export function useAuth() {
     email: string
     email_verified: boolean
     tier: string
+    verification_deadline?: string | null
   }, tokens: { access_token: string, expires_in?: number }): void {
     user.value = {
       id: userData.id,
       email: userData.email,
       emailVerified: userData.email_verified,
       tier: userData.tier,
+      verificationDeadline: userData.verification_deadline ?? null,
     }
     setAccessToken(tokens.access_token, tokens.expires_in)
   }
@@ -371,6 +378,7 @@ export function useAuth() {
           email: userData.email,
           emailVerified: userData.email_verified,
           tier: userData.tier,
+          verificationDeadline: userData.verification_deadline ?? null,
         }
         return true
       }
@@ -414,6 +422,7 @@ export function useAuth() {
       if (response.success) {
         if (user.value) {
           user.value.emailVerified = true
+          user.value.verificationDeadline = null
         }
         return true
       }

@@ -211,7 +211,11 @@
     "error": "Verifizierung fehlgeschlagen",
     "errorDescription": "Dieser Verifizierungslink ist ungültig oder abgelaufen. Bitte fordern Sie eine neue Bestätigungs-E-Mail an.",
     "backToLogin": "Zurück zur Anmeldung",
-    "banner": "Bitte verifizieren Sie Ihre E-Mail, um Ihr Konto zu sichern."
+    "banner": "Bitte verifizieren Sie Ihre E-Mail, um Ihr Konto zu sichern.",
+    "bannerGrace": "Bitte verifizieren Sie Ihre E-Mail bis {deadline}, um Ihren Basic-Plan zu behalten.",
+    "bannerLimited": "Verifizieren Sie Ihre E-Mail, um Ihren Basic-Plan zurückzubekommen. Bis dahin: 400 Zeichen pro Übersetzung, 1'000 pro Woche.",
+    "limitedNotice": "Bitte verifizieren Sie Ihre E-Mail-Adresse, um mit Ihrem Basic-Plan weiter zu übersetzen. Bis dahin können Sie bis zu 400 Zeichen pro Übersetzung und 1'000 pro Woche übersetzen.",
+    "verifyCta": "E-Mail verifizieren"
   },
   "account": {
     "title": "Konto",
