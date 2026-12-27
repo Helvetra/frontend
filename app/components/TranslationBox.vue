@@ -59,11 +59,53 @@
       </div>
     </div>
 
-    <!-- Formality toggle and dialect selector -->
+    <!-- Toolbar: glossary on the left (helvetra/frontend#139), formality and
+         dialect on the right -->
     <div
-      v-if="showFormalityToggle"
-      class="flex items-center justify-end gap-4 px-4 py-2 border-b border-neutral-200 bg-neutral-50/50"
+      v-if="showFormalityToggle || isAuthenticated"
+      class="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 border-b border-neutral-200 bg-neutral-50/50"
     >
+      <div v-if="isAuthenticated" class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
+        <button
+          type="button"
+          class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md font-medium text-neutral-700 hover:bg-neutral-200/60 hover:text-neutral-900 transition-colors"
+          @click="glossaryOpen = true"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+          {{ $t('glossary.title') }}
+          <span
+            v-if="glossaryEnabled && visibleTerms.length"
+            class="min-w-4 h-4 px-1 rounded-full bg-swiss-red text-white text-[10px] leading-4 text-center"
+          >{{ visibleTerms.length }}</span>
+        </button>
+        <label class="inline-flex items-center gap-2 text-neutral-500 cursor-pointer select-none">
+          <span class="relative inline-flex h-4 w-7 shrink-0 items-center">
+            <input v-model="glossaryEnabled" type="checkbox" class="peer sr-only" :aria-label="$t('glossary.useInTranslator')">
+            <span class="absolute inset-0 rounded-full bg-neutral-300 transition-colors peer-checked:bg-swiss-red" />
+            <span class="absolute left-0.5 h-3 w-3 rounded-full bg-white shadow transition-transform peer-checked:translate-x-3" />
+          </span>
+          {{ $t('glossary.useInTranslator') }}
+          <span
+            v-if="glossaryEnabled && targetLanguage === 'gsw'"
+            class="px-1.5 py-0.5 text-[10px] font-semibold uppercase rounded bg-neutral-200 text-neutral-700"
+          >{{ $t('glossary.beta') }}</span>
+        </label>
+        <span v-if="glossaryEnabled && visibleTerms.length" class="flex flex-wrap items-center gap-1.5 text-neutral-600">
+          <span
+            v-for="term in visibleTerms.slice(0, 2)"
+            :key="term.source"
+            class="px-2 py-0.5 rounded-full bg-white border border-neutral-200"
+          >{{ term.keep ? term.source : `${term.source} → ${term.target}` }}</span>
+          <button
+            v-if="visibleTerms.length > 2"
+            type="button"
+            class="text-swiss-red hover:underline"
+            @click="glossaryOpen = true"
+          >{{ $t('glossary.moreApplied', { count: visibleTerms.length - 2 }) }}</button>
+        </span>
+      </div>
+
+      <div v-if="showFormalityToggle" class="ml-auto flex flex-wrap items-center justify-end gap-4">
       <!-- Formality toggle -->
       <div class="flex items-center gap-2">
         <span class="text-xs text-neutral-500">{{ $t('formality.label') }}:</span>
@@ -107,6 +149,7 @@
             {{ d.label }}
           </option>
         </select>
+      </div>
       </div>
     </div>
 
@@ -382,6 +425,8 @@
       </div>
     </div>
 
+    <GlossaryPanel v-if="isAuthenticated" v-model:open="glossaryOpen" :applied="glossaryEnabled ? visibleTerms : []" />
+
     <!-- Feedback modal -->
     <FeedbackModal
       :is-open="showFeedbackModal"
@@ -415,7 +460,38 @@ const props = withDefaults(defineProps<{
   initialFormality: undefined,
 })
 
-const { translate, translateIncremental, backoffRemainingMs, isLoading, error } = useTranslation()
+const { translate, translateIncremental, backoffRemainingMs, isLoading, error, glossaryEnabled, glossaryVersion, appliedTerms } = useTranslation()
+
+// Terms from earlier requests stay in the list; show only those that still
+// occur in the text.
+const visibleTerms = computed(() => {
+  const text = sourceText.value.toLowerCase()
+  return [...appliedTerms.value.values()].filter(t =>
+    text.includes((t.found ?? t.source).toLowerCase().slice(0, 4))
+  )
+})
+
+// The panel opens from the button, or from a link with ?glossary=1 (the
+// account page and the old /glossary address point there).
+const glossaryOpen = ref(false)
+const route = useRoute()
+onMounted(() => {
+  const saved = localStorage.getItem('helvetra_glossary_enabled')
+  if (saved !== null) glossaryEnabled.value = saved === 'true'
+  if (route.query.glossary === '1') glossaryOpen.value = true
+})
+// Switching the glossary on or off translates the current text again.
+watch(glossaryEnabled, (value) => {
+  localStorage.setItem('helvetra_glossary_enabled', String(value))
+  debouncedTranslate()
+})
+// Terms changed in the panel apply once it closes, so editing several terms
+// costs one new translation, not one per change.
+let versionAtOpen = glossaryVersion.value
+watch(glossaryOpen, (isOpen) => {
+  if (isOpen) versionAtOpen = glossaryVersion.value
+  else if (glossaryVersion.value !== versionAtOpen && glossaryEnabled.value) debouncedTranslate()
+})
 const { submitFeedback, hasStoredConsent } = useFeedback()
 const { isAuthenticated, user } = useAuth()
 

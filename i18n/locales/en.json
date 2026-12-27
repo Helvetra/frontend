@@ -133,6 +133,10 @@
         "apiCancel": {
           "q": "How do I cancel my API subscription?",
           "a": "From your <a href=\"/developers/dashboard\" class=\"text-swiss-red hover:underline\">developer dashboard</a>, click \"Manage billing\" to open the Stripe customer portal, then cancel. Access continues until the end of the current period."
+        },
+        "glossary": {
+          "q": "Can Helvetra use my own terms?",
+          "a": "Yes, with a glossary. Add a term once in the languages you need, for example <strong>Gemeinderat</strong>, <strong>conseil communal</strong> and <strong>consiglio comunale</strong>, and Helvetra uses it wherever it appears in your text, in every direction between those languages. You can also keep names and brands exactly as written. Basic includes 5 entries, Helvetra+ and the API 10,000. Swiss German is supported as a beta. Your glossary is stored with your account until you delete it. Your texts and translations are still never stored."
         }
       }
     },
@@ -324,7 +328,8 @@
       "feature2": "All Swiss languages supported",
       "featureFormality": "Formal/informal tone toggle",
       "feature3": "No cookies, full privacy",
-      "cta": "Get started free"
+      "cta": "Get started free",
+      "featureGlossary": "Glossary with 5 terms"
     },
     "pro": {
       "name": "Helvetra+",
@@ -335,7 +340,8 @@
       "feature1": "Up to 5,000 characters per translation",
       "feature2": "Priority processing",
       "feature3": "Support Swiss development",
-      "cta": "Upgrade to Helvetra+"
+      "cta": "Upgrade to Helvetra+",
+      "featureGlossary": "Glossary with 10,000 terms"
     },
     "success": {
       "title": "Welcome to Helvetra+!",
@@ -504,7 +510,11 @@
       "body": "Poll /usage to surface consumption in your own dashboard, send proactive alerts before overage, or throttle non-essential workloads."
     },
     "seoTitle": "API Quickstart — Helvetra Developers",
-    "seoDescription": "Authenticate, translate, handle errors. Step-by-step guide with curl, Python and JavaScript examples for the Helvetra translation API."
+    "seoDescription": "Authenticate, translate, handle errors. Step-by-step guide with curl, Python and JavaScript examples for the Helvetra translation API.",
+    "glossary": {
+      "title": "Glossary",
+      "body": "Each account has one glossary, shared by the website and the API, with up to 10,000 entries. Translations use it by default: only entries whose terms occur in the text are applied, and the response lists them in glossary_terms. Send \"glossary\": false to translate without it. Manage entries with the /glossary endpoints, or import a CSV file with one column per language code."
+    }
   },
   "apiDashboard": {
     "title": "Developer dashboard",
@@ -717,7 +727,8 @@
       "text": "We only collect data when you explicitly choose to give feedback:",
       "item1": "Your feedback (like/dislike) on translations",
       "item2": "The translated text (only with your consent)",
-      "item3": "Optional: dialect region and comments you provide"
+      "item3": "Optional: dialect region and comments you provide",
+      "itemGlossary": "Your glossary, if you create one: it is stored with your account until you delete it or your account. Your texts and translations are still not stored."
     },
     "notCollected": {
       "title": "What We Do NOT Collect",
@@ -1484,5 +1495,58 @@
         "compare": "Compare Helvetra with DeepL and Google Translate"
       }
     }
+  },
+  "glossary": {
+    "title": "Glossary",
+    "navLink": "Glossary",
+    "accountTitle": "Glossary",
+    "accountText": "Decide how your terms are translated, or keep names as written.",
+    "count": "{used} of {max} entries",
+    "intro": "Decide how your terms are translated, for example Gemeinderat as conseil communal, or keep names and products as written. Helvetra applies your glossary automatically and adapts the grammar.",
+    "limitReached": "Your Basic plan includes {max} glossary entries. Helvetra+ includes 10,000.",
+    "upgrade": "Upgrade to Helvetra+",
+    "addTitle": "Add a term",
+    "editTitle": "Edit term",
+    "keepLabel": "Keep as written in every language (names, brands, products)",
+    "language": "Language",
+    "termPlaceholder": "Term, e.g. Gemeinderat",
+    "translationPlaceholder": "Translation, e.g. conseil communal",
+    "removeLanguage": "Remove language",
+    "addLanguage": "Add a language",
+    "add": "Add to glossary",
+    "saveChanges": "Save changes",
+    "cancel": "Cancel",
+    "search": "Search your glossary",
+    "export": "Export CSV",
+    "import": "Import CSV",
+    "imported": "{created} entries added, {skipped} skipped.",
+    "empty": "Your glossary is empty. Add your first term above.",
+    "noResults": "No entries match your search.",
+    "keptBadge": "Kept as written",
+    "notApplied": "Not applied on your current plan",
+    "edit": "Edit",
+    "delete": "Delete",
+    "previous": "Previous",
+    "next": "Next",
+    "privacyNote": "Your glossary is stored with your account until you delete it. Your texts and translations are still never stored.",
+    "beta": "Beta",
+    "errors": {
+      "GLOSSARY_LIMIT_REACHED": "Your plan's glossary is full.",
+      "GLOSSARY_DUPLICATE": "One of these terms is already in your glossary.",
+      "GLOSSARY_INVALID_ENTRY": "Enter the term in at least two languages, or one term to keep as written.",
+      "GLOSSARY_TERM_TOO_LONG": "Terms can be at most 200 characters.",
+      "GLOSSARY_IMPORT_INVALID": "The first row of the file must name the languages, for example: de,fr,it",
+      "GLOSSARY_IMPORT_TOO_LARGE": "The file is larger than 2 MB.",
+      "generic": "Something went wrong. Please try again."
+    },
+    "useInTranslator": "Use my glossary",
+    "manage": "Edit glossary",
+    "close": "Close",
+    "appliedTitle": "Applied to this text",
+    "newTerm": "New term",
+    "directionHint": "The same term in each language. It applies in every direction: from any of these languages into any other.",
+    "keepHint": "This term stays exactly as written in every translation.",
+    "writtenAs": "written as “{text}” in your text",
+    "moreApplied": "+{count} more"
   }
 }

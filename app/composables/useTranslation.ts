@@ -16,6 +16,7 @@ interface TranslationResponse {
     source_lang: string
     target_lang: string
     detected_source_lang?: string
+    glossary_terms?: GlossaryTerm[]
   }
   meta?: {
     characters: number
@@ -31,6 +32,15 @@ interface TranslationResponse {
 export interface TranslationResult {
   translation: string
   detected_source_lang?: string
+}
+
+/** A glossary term the server applied to the translation (helvetra/frontend#139). */
+export interface GlossaryTerm {
+  source: string
+  target: string
+  keep: boolean
+  // How the term was written in the text, when it differed (a small typo).
+  found?: string | null
 }
 
 // Backend error codes → the UI's error vocabulary. Anything unknown (network
@@ -56,6 +66,21 @@ export function useTranslation() {
   const isLoading = ref(false)
   const error = ref<string | null>(null)
 
+  // Whether the signed-in user's glossary is applied, shared by every
+  // translator on the page and remembered in the browser.
+  const glossaryEnabled = useState('glossary-enabled', () => true)
+  // Bumped whenever the glossary changes, so remembered sentences that were
+  // translated with the old glossary are not reused.
+  const glossaryVersion = useState('glossary-version', () => 0)
+  // Glossary terms applied to the current text, by source term.
+  const appliedTerms = ref(new Map<string, GlossaryTerm>())
+
+  function rememberTerms(terms: GlossaryTerm[] | undefined, replace: boolean): void {
+    const next = replace ? new Map<string, GlossaryTerm>() : new Map(appliedTerms.value)
+    for (const term of terms ?? []) next.set(term.source.toLowerCase(), term)
+    appliedTerms.value = next
+  }
+
   // Exactly one translation operation in flight: a new operation aborts the
   // previous one, and only the latest may touch shared state. Shared by both
   // translate() and translateIncremental() so they cancel each other too.
@@ -79,7 +104,7 @@ export function useTranslation() {
     formality: string,
     dialect: string | null
   ): string {
-    return `${sourceLang}|${targetLang}|${formality}|${dialect ?? ''}`
+    return `${sourceLang}|${targetLang}|${formality}|${dialect ?? ''}|${glossaryEnabled.value}|${glossaryVersion.value}`
   }
 
   // Open a new operation: bump the sequence, abort any predecessor, reset the
@@ -131,10 +156,10 @@ export function useTranslation() {
   }
 
   function withDialect(
-    body: Record<string, string | null>,
+    body: Record<string, string | boolean | null>,
     targetLang: string,
     dialect: string | null
-  ): Record<string, string | null> {
+  ): Record<string, string | boolean | null> {
     if (targetLang === 'gsw' && dialect) {
       body.dialect = dialect
     }
@@ -152,7 +177,7 @@ export function useTranslation() {
     return authedFetch<TranslationResponse>(`${config.public.apiBase}/v1/translate`, {
       method: 'POST',
       body: withDialect(
-        { text, source_lang: sourceLang, target_lang: targetLang, formality },
+        { text, source_lang: sourceLang, target_lang: targetLang, formality, glossary: glossaryEnabled.value },
         targetLang,
         dialect
       ),
@@ -187,6 +212,7 @@ export function useTranslation() {
         return null
       }
       if (response.success && response.data) {
+        rememberTerms(response.data.glossary_terms, true)
         return {
           translation: response.data.translation,
           detected_source_lang: response.data.detected_source_lang,
@@ -228,6 +254,7 @@ export function useTranslation() {
             source_lang: sourceLang,
             target_lang: targetLang,
             formality,
+            glossary: glossaryEnabled.value,
           },
           targetLang,
           dialect
@@ -236,6 +263,7 @@ export function useTranslation() {
       }
     )
     if (response.success && response.data) {
+      rememberTerms(response.data.glossary_terms, false)
       return response.data.translation
     }
     throw { data: { error: response.error } }
@@ -311,6 +339,7 @@ export function useTranslation() {
 
         const whole = response.data.translation
         cacheCold = false
+        rememberTerms(response.data.glossary_terms, true)
 
         const translatedCores = segmentSentences(whole, targetLang)
           .map((s) => s.core)
@@ -358,6 +387,9 @@ export function useTranslation() {
   return {
     translate,
     translateIncremental,
+    glossaryEnabled,
+    glossaryVersion,
+    appliedTerms,
     backoffRemainingMs,
     isLoading,
     error,
