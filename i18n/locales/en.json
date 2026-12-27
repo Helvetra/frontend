@@ -1532,6 +1532,13 @@
       "generic": "Something went wrong. Please try again."
     },
     "useInTranslator": "Use my glossary",
-    "manage": "Edit glossary"
+    "manage": "Edit glossary",
+    "close": "Close",
+    "appliedTitle": "Applied to this text",
+    "newTerm": "New term",
+    "directionHint": "The same term in each language. It applies in every direction: from any of these languages into any other.",
+    "keepHint": "This term stays exactly as written in every translation.",
+    "writtenAs": "written as “{text}” in your text",
+    "moreApplied": "+{count} more"
   }
 }

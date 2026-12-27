@@ -1532,6 +1532,13 @@
       "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
     },
     "useInTranslator": "Mein Glossar verwenden",
-    "manage": "Glossar bearbeiten"
+    "manage": "Glossar bearbeiten",
+    "close": "Schliessen",
+    "appliedTitle": "In diesem Text angewendet",
+    "newTerm": "Neuer Begriff",
+    "directionHint": "Derselbe Begriff in jeder Sprache. Er gilt in alle Richtungen: aus jeder dieser Sprachen in jede andere.",
+    "keepHint": "Dieser Begriff bleibt in jeder Übersetzung genau so stehen.",
+    "writtenAs": "im Text geschrieben als «{text}»",
+    "moreApplied": "+{count} weitere"
   }
 }

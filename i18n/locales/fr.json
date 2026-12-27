@@ -1532,6 +1532,13 @@
       "generic": "Une erreur s'est produite. Veuillez réessayer."
     },
     "useInTranslator": "Utiliser mon glossaire",
-    "manage": "Modifier le glossaire"
+    "manage": "Modifier le glossaire",
+    "close": "Fermer",
+    "appliedTitle": "Appliqués à ce texte",
+    "newTerm": "Nouveau terme",
+    "directionHint": "Le même terme dans chaque langue. Il s'applique dans tous les sens : de chacune de ces langues vers toutes les autres.",
+    "keepHint": "Ce terme reste tel quel dans toutes les traductions.",
+    "writtenAs": "écrit «{text}» dans votre texte",
+    "moreApplied": "+{count} autres"
   }
 }

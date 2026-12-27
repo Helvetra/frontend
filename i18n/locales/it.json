@@ -1532,6 +1532,13 @@
       "generic": "Qualcosa è andato storto. Riprova."
     },
     "useInTranslator": "Usa il mio glossario",
-    "manage": "Modifica il glossario"
+    "manage": "Modifica il glossario",
+    "close": "Chiudi",
+    "appliedTitle": "Applicati a questo testo",
+    "newTerm": "Nuovo termine",
+    "directionHint": "Lo stesso termine in ogni lingua. Vale in tutte le direzioni: da ognuna di queste lingue verso tutte le altre.",
+    "keepHint": "Questo termine resta invariato in ogni traduzione.",
+    "writtenAs": "scritto «{text}» nel tuo testo",
+    "moreApplied": "+{count} altri"
   }
 }

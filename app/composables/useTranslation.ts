@@ -39,6 +39,8 @@ export interface GlossaryTerm {
   source: string
   target: string
   keep: boolean
+  // How the term was written in the text, when it differed (a small typo).
+  found?: string | null
 }
 
 // Backend error codes → the UI's error vocabulary. Anything unknown (network

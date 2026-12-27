@@ -382,30 +382,52 @@
       </div>
     </div>
 
-    <!-- Glossary: switch and the terms applied to this text (helvetra/frontend#139) -->
+    <!-- Glossary: switch, the terms applied to this text, and the side panel
+         to manage it (helvetra/frontend#139) -->
     <div
       v-if="isAuthenticated"
-      class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 px-4 pb-1 text-sm text-neutral-600"
+      class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 px-2 text-sm"
     >
-      <label class="flex items-center gap-2 cursor-pointer">
-        <input v-model="glossaryEnabled" type="checkbox" class="rounded border-neutral-300">
+      <button
+        type="button"
+        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-neutral-200 bg-white text-neutral-700 hover:border-neutral-300 hover:text-neutral-900"
+        @click="glossaryOpen = true"
+      >
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+        {{ $t('glossary.title') }}
+        <span
+          v-if="glossaryEnabled && visibleTerms.length"
+          class="min-w-5 h-5 px-1.5 rounded-full bg-swiss-red text-white text-xs leading-5 text-center"
+        >{{ visibleTerms.length }}</span>
+      </button>
+      <label class="inline-flex items-center gap-2 text-neutral-600 cursor-pointer select-none">
+        <span class="relative inline-flex h-5 w-9 shrink-0 items-center">
+          <input v-model="glossaryEnabled" type="checkbox" class="peer sr-only">
+          <span class="absolute inset-0 rounded-full bg-neutral-300 transition-colors peer-checked:bg-swiss-red" />
+          <span class="absolute left-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform peer-checked:translate-x-4" />
+        </span>
         {{ $t('glossary.useInTranslator') }}
         <span
           v-if="glossaryEnabled && targetLanguage === 'gsw'"
           class="px-1.5 py-0.5 text-[10px] font-semibold uppercase rounded bg-neutral-200 text-neutral-700"
         >{{ $t('glossary.beta') }}</span>
       </label>
-      <span v-if="glossaryEnabled && visibleTerms.length" class="flex flex-wrap gap-2">
+      <span v-if="glossaryEnabled && visibleTerms.length" class="flex flex-wrap items-center gap-2 text-xs text-neutral-600">
         <span
-          v-for="term in visibleTerms"
+          v-for="term in visibleTerms.slice(0, 2)"
           :key="term.source"
-          class="px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-700 text-xs"
+          class="px-2 py-0.5 rounded-full bg-neutral-100"
         >{{ term.keep ? term.source : `${term.source} → ${term.target}` }}</span>
+        <button
+          v-if="visibleTerms.length > 2"
+          type="button"
+          class="text-swiss-red hover:underline"
+          @click="glossaryOpen = true"
+        >{{ $t('glossary.moreApplied', { count: visibleTerms.length - 2 }) }}</button>
       </span>
-      <NuxtLink :to="localePath('/glossary')" class="text-swiss-red hover:underline">
-        {{ $t('glossary.manage') }}
-      </NuxtLink>
     </div>
+
+    <GlossaryPanel v-if="isAuthenticated" v-model:open="glossaryOpen" :applied="glossaryEnabled ? visibleTerms : []" />
 
     <!-- Feedback modal -->
     <FeedbackModal
@@ -446,12 +468,19 @@ const { translate, translateIncremental, backoffRemainingMs, isLoading, error, g
 // occur in the text.
 const visibleTerms = computed(() => {
   const text = sourceText.value.toLowerCase()
-  return [...appliedTerms.value.values()].filter(t => text.includes(t.source.toLowerCase().slice(0, 4)))
+  return [...appliedTerms.value.values()].filter(t =>
+    text.includes((t.found ?? t.source).toLowerCase().slice(0, 4))
+  )
 })
 
+// The panel opens from the button, or from a link with ?glossary=1 (the
+// account page and the old /glossary address point there).
+const glossaryOpen = ref(false)
+const route = useRoute()
 onMounted(() => {
   const saved = localStorage.getItem('helvetra_glossary_enabled')
   if (saved !== null) glossaryEnabled.value = saved === 'true'
+  if (route.query.glossary === '1') glossaryOpen.value = true
 })
 watch(glossaryEnabled, (value) => {
   localStorage.setItem('helvetra_glossary_enabled', String(value))
