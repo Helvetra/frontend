@@ -71,6 +71,13 @@ const content = {
       "Notes from Swiss AI events, Apertus releases, and what's shaping the model behind every Helvetra translation.",
     items: [
       {
+        slug: 'glossaries',
+        title: 'Glossaries: Helvetra now uses your terms',
+        summary:
+          'Save your terms once in several languages, and every translation uses them. Made for Swiss terminology, where the same office has a different name in almost every canton.',
+        date: '2026-12-27',
+      },
+      {
         slug: 'five-new-languages',
         title: "Helvetra now speaks Albanian, Portuguese, Spanish, Croatian and Serbian",
         summary:
@@ -112,6 +119,13 @@ const content = {
     subtitle:
       'Notizen von Schweizer KI-Anlässen, Apertus-Releases und allem, was das Modell hinter jeder Helvetra-Übersetzung prägt.',
     items: [
+      {
+        slug: 'glossaries',
+        title: 'Glossare: Helvetra verwendet jetzt Ihre Begriffe',
+        summary:
+          'Begriffe einmal in mehreren Sprachen erfassen, und jede Übersetzung verwendet sie. Gemacht für Schweizer Begriffe, bei denen dasselbe Amt in fast jedem Kanton anders heisst.',
+        date: '2026-12-27',
+      },
       {
         slug: 'five-new-languages',
         title: "Helvetra spricht jetzt Albanisch, Portugiesisch, Spanisch, Kroatisch und Serbisch",
@@ -155,6 +169,13 @@ const content = {
       "Notes d'événements suisses d'IA, des sorties d'Apertus, et de tout ce qui façonne le modèle derrière chaque traduction Helvetra.",
     items: [
       {
+        slug: 'glossaries',
+        title: 'Glossaires : Helvetra utilise désormais vos termes',
+        summary:
+          'Saisissez vos termes une fois dans plusieurs langues, et chaque traduction les utilise. Conçu pour la terminologie suisse, où la même fonction porte un nom différent dans presque chaque canton.',
+        date: '2026-12-27',
+      },
+      {
         slug: 'five-new-languages',
         title: "Helvetra parle désormais albanais, portugais, espagnol, croate et serbe",
         summary:
@@ -196,6 +217,13 @@ const content = {
     subtitle:
       'Note da eventi svizzeri di IA, release di Apertus e tutto ciò che modella il modello dietro ogni traduzione di Helvetra.',
     items: [
+      {
+        slug: 'glossaries',
+        title: 'Glossari: Helvetra ora usa i tuoi termini',
+        summary:
+          'Inserisci i tuoi termini una volta in più lingue, e ogni traduzione li usa. Pensato per la terminologia svizzera, dove la stessa carica ha un nome diverso in quasi ogni cantone.',
+        date: '2026-12-27',
+      },
       {
         slug: 'five-new-languages',
         title: "Helvetra ora parla albanese, portoghese, spagnolo, croato e serbo",
