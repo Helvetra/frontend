@@ -3,10 +3,13 @@
  *
  * Refresh tokens live in an HttpOnly+Secure+SameSite=Strict cookie scoped to
  * /api/v1/auth (set by the backend when we send `use_cookie: true`). The
- * short-lived access token lives in memory only via useState — never in
- * localStorage — so an XSS payload cannot exfiltrate either token. On page
- * load we silently call /refresh: a valid cookie restores the session, no
- * cookie or expired cookie leaves the user logged out.
+ * short-lived access token lives in memory only via useState, never in
+ * localStorage, so neither token can be read from storage. That alone does
+ * not stop injected script, which could call /refresh itself; the
+ * Content-Security-Policy is what keeps foreign script off the page
+ * (helvetra/frontend#130). On page load we silently call /refresh: a valid
+ * cookie restores the session, no cookie or expired cookie leaves the user
+ * logged out.
  *
  * See helvetra/frontend#96 + helvetra/backend#110 for the migration off the
  * old localStorage-based flow.
