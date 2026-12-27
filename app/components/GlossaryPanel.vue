@@ -49,31 +49,22 @@
           </button>
         </header>
 
-        <!-- Toolbar, like the translator's: search and the main action -->
-        <div class="flex items-center gap-2 px-4 py-2 border-b border-neutral-200 bg-neutral-50/50">
-          <div class="relative flex-1">
+        <!-- Search, full width; the list starts right below it -->
+        <div class="px-4 pt-4 pb-2">
+          <div class="relative">
             <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" /></svg>
             <input
               v-model="search"
               type="search"
-              class="w-full pl-9 pr-3 py-1.5 bg-white border border-neutral-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-swiss-red/50"
+              class="w-full pl-9 pr-3 py-2 bg-white border border-neutral-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-swiss-red/50"
               :placeholder="$t('glossary.search')"
             >
           </div>
-          <button
-            type="button"
-            :disabled="editing && !editingId"
-            class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-swiss-red text-white text-sm font-medium hover:bg-swiss-red-dark transition-colors disabled:opacity-50"
-            @click="startNew"
-          >
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
-            {{ $t('glossary.newTerm') }}
-          </button>
         </div>
 
-        <div class="flex-1 overflow-y-auto">
+        <div ref="scrollArea" class="flex-1 overflow-y-auto">
           <!-- Terms applied to the current text -->
-          <section v-if="applied.length" class="mx-4 mt-4 rounded-xl bg-neutral-50 border border-neutral-200 px-4 py-3">
+          <section v-if="applied.length" class="mx-4 mt-2 rounded-xl bg-neutral-50 px-4 py-3">
             <h3 class="text-xs font-medium text-neutral-500 mb-2">{{ $t('glossary.appliedTitle') }}</h3>
             <ul class="space-y-1.5">
               <li v-for="term in applied" :key="term.source" class="text-sm text-neutral-800">
@@ -86,17 +77,6 @@
               </li>
             </ul>
           </section>
-
-          <!-- Full glossary at the limit: invite to upgrade -->
-          <div
-            v-if="list && list.total >= list.maxEntries && list.maxEntries < 10000"
-            class="mx-4 mt-4 rounded-xl border border-swiss-red/20 bg-swiss-red/5 px-4 py-3 text-sm text-neutral-800"
-          >
-            {{ $t('glossary.limitReached', { max: list.maxEntries }) }}
-            <NuxtLink :to="localePath('/pricing')" class="block mt-1 font-medium text-swiss-red hover:underline" @click="close">
-              {{ $t('glossary.upgrade') }} &rarr;
-            </NuxtLink>
-          </div>
 
           <!-- Editor -->
           <form v-if="editing" class="mx-4 mt-4 rounded-xl border border-neutral-200 bg-white p-4 shadow-sm" @submit.prevent="save">
@@ -149,8 +129,8 @@
               </button>
               <button
                 type="submit"
-                :disabled="saving"
-                class="flex-1 px-4 py-2 text-sm font-medium text-white bg-swiss-red rounded-lg hover:bg-swiss-red-dark transition-colors disabled:opacity-50"
+                :disabled="saving || !canSave"
+                class="flex-1 px-4 py-2 text-sm font-medium text-white bg-swiss-red rounded-lg hover:bg-swiss-red-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-swiss-red"
               >
                 {{ editingId ? $t('glossary.saveChanges') : $t('glossary.add') }}
               </button>
@@ -162,11 +142,11 @@
           <p v-else-if="shownEntries.length === 0" class="px-4 py-8 text-center text-sm text-neutral-500">
             {{ search.trim() ? $t('glossary.noResults') : $t('glossary.empty') }}
           </p>
-          <ul v-else class="mx-4 my-4 rounded-xl border border-neutral-200 divide-y divide-neutral-100">
+          <ul v-else class="px-2 pt-1 pb-4">
             <li
               v-for="(entry, index) in shownEntries"
               :key="entry.id"
-              class="group flex items-start justify-between gap-3 px-3 py-2.5 hover:bg-neutral-50 transition-colors"
+              class="group flex items-start justify-between gap-3 px-2 py-2.5 rounded-lg hover:bg-neutral-50 transition-colors"
             >
               <div class="min-w-0 text-sm text-neutral-800">
                 <span class="flex flex-wrap items-center gap-x-1.5 gap-y-1">
@@ -200,6 +180,31 @@
 
         <!-- Footer, like the translator's: grey action buttons, then the note -->
         <footer class="px-4 py-3 border-t border-neutral-200 bg-neutral-50">
+          <!-- Main action, always visible; at the limit the same place explains
+               why and invites to upgrade -->
+          <div v-if="atLimit" class="mb-3 rounded-xl border border-swiss-red/20 bg-swiss-red/5 px-4 py-3 text-sm text-neutral-800">
+            <p class="font-medium">{{ $t('glossary.errors.GLOSSARY_LIMIT_REACHED') }}</p>
+            <template v-if="list && list.maxEntries < 10000">
+              <p class="mt-1 text-neutral-600">{{ $t('glossary.limitReached', { max: list.maxEntries }) }}</p>
+              <NuxtLink
+                :to="localePath('/pricing')"
+                class="mt-3 flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-swiss-red text-white font-medium hover:bg-swiss-red-dark transition-colors"
+                @click="close"
+              >
+                {{ $t('glossary.upgrade') }} &rarr;
+              </NuxtLink>
+            </template>
+          </div>
+          <button
+            v-else
+            type="button"
+            :disabled="editing && !editingId"
+            class="mb-3 w-full flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-swiss-red text-white text-sm font-medium hover:bg-swiss-red-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            @click="startNew"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+            {{ $t('glossary.newTerm') }}
+          </button>
           <div class="flex flex-wrap items-center gap-2">
             <button
               type="button"
@@ -277,6 +282,13 @@ const shownEntries = computed(() => {
   return entries.filter(entry => Object.values(entry.forms).some(text => text.toLocaleLowerCase().includes(needle)))
 })
 const visibleRows = computed(() => (form.keep ? form.rows.slice(0, 1) : form.rows))
+const atLimit = computed(() => !!list.value && list.value.total >= list.value.maxEntries)
+// Saving needs the term in two languages, or one term kept as written.
+const canSave = computed(() => {
+  const filled = new Set(visibleRows.value.filter(row => row.text.trim()).map(row => row.lang))
+  return filled.size >= (form.keep ? 1 : 2)
+})
+const scrollArea = ref<HTMLElement | null>(null)
 
 function close() {
   emit('update:open', false)
@@ -327,6 +339,7 @@ function resetForm() {
 function startNew() {
   resetForm()
   editing.value = true
+  scrollArea.value?.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
 function addLanguage() {
@@ -337,6 +350,7 @@ function addLanguage() {
 function edit(entry: Entry) {
   editing.value = true
   editingId.value = entry.id
+  scrollArea.value?.scrollTo({ top: 0, behavior: 'smooth' })
   form.keep = entry.keep_untranslated
   form.rows = formsOf(entry).map(({ code, text }) => ({ lang: code, text }))
   if (!form.keep && form.rows.length < 2) addLanguage()
